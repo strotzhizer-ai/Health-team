@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+    <title>年夜饭桌上的健康管理师 · 丙午马年</title>
+    <style>
+        /* 除夕暖调 · 马蹄报春 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(165deg, #fae6db 0%, #ffefdf 100%);
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 16px;
+            color: #312925;
+            line-height: 1.65;
+        }
+
+        .card {
+            max-width: 630px;
+            width: 100%;
+            background: #fffdfa;
+            border-radius: 48px 24px 48px 24px;
+            box-shadow: 0 20px 35px -10px rgba(130, 70, 40, 0.15);
+            padding: 32px 30px 38px;
+            position: relative;
+            border: 1px solid rgba(247, 161, 126, 0.25);
+            transition: all 0.2s;
+        }
+
+        /* ===== 马年贺图·2026龙马精神（纯文字设计，无即梦字样） ===== */
+        .horse-greeting {
+            background: radial-gradient(circle at 0% 20%, #ffdcc9, #ffd3bd);
+            border-radius: 32px 12px 32px 12px;
+            padding: 26px 16px 24px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 -2px 0 rgba(220, 110, 70, 0.2), 0 12px 18px -10px #c9937a;
+            border: 1px solid #ffc4aa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .horse-greeting::after {
+            content: "🐴🐴🐴";
+            position: absolute;
+            bottom: 0px;
+            left: 10px;
+            font-size: 64px;
+            opacity: 0.1;
+            color: #825a48;
+            transform: scaleX(-1) rotate(-5deg);
+            letter-spacing: 12px;
+            pointer-events: none;
+        }
+
+        .year-big {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #aa3d30;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0 #ffcfb0;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spirit-text {
+            font-size: 2.2rem;
+            font-weight: 780;
+            background: linear-gradient(145deg, #b4513b, #943f31);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-top: 4px solid #f5b999;
+            border-bottom: 4px solid #f5b999;
+            padding: 8px 24px;
+            margin: 12px 0 6px;
+            letter-spacing: 12px;
+            word-break: keep-all;
+        }
+
+        .horse-deco {
+            font-size: 1.3rem;
+            font-weight: 450;
+            background: rgba(255, 245, 235, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 8px 26px;
+            border-radius: 50px;
+            color: #704439;
+            display: inline-block;
+            border: 1px solid #faba97;
+            margin-top: 8px;
+        }
+
+        /* 原有标题 */
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 720;
+            line-height: 1.25;
+            color: #b4453a;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid #ffe1cf;
+            letter-spacing: -0.3px;
+        }
+
+        .greeting-box {
+            background: #fff3eb;
+            padding: 16px 20px;
+            border-radius: 30px 8px 30px 8px;
+            margin: 12px 0 22px;
+            font-size: 1.1rem;
+            color: #55362c;
+            border-left: 6px solid #f29f7a;
+            font-weight: 470;
+        }
+
+        h3 {
+            font-size: 1.45rem;
+            font-weight: 650;
+            color: #aa4a3a;
+            margin: 32px 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-left: 7px solid #efb095;
+            padding-left: 18px;
+            letter-spacing: -0.2px;
+        }
+
+        .magic-panel {
+            background: #fff8f3;
+            border-radius: 28px 8px 28px 8px;
+            padding: 16px 22px;
+            margin: 12px 0 28px;
+            border: 1px solid #ffddcd;
+        }
+
+        .magic-item {
+            padding-left: 2.3em;
+            text-indent: -2.3em;
+            margin: 1.1em 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="%23f19271" opacity="0.2"/><path d="M8 12 L11 15 L16 9" stroke="%23b34b3a" stroke-width="2.2" fill="none"/></svg>') no-repeat left 0.1em;
+            background-size: 1.6em;
+            color: #3f302a;
+            font-weight: 430;
+        }
+
+        .magic-item strong {
+            color: #bc453b;
+            font-weight: 630;
+        }
+
+        .soft-block {
+            background: #fdf3ec;
+            padding: 20px 24px;
+            border-radius: 32px 12px 32px 12px;
+            margin: 20px 0 24px;
+            border-bottom: 3px solid #fec7aa;
+            color: #392d28;
+            font-size: 1.04rem;
+        }
+
+        .bless-zone {
+            background: #fff3e7;
+            padding: 26px 26px;
+            border-radius: 60px 16px 60px 16px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #fdbc9b;
+            box-shadow: inset 0 -2px 0 #ffd7c2;
+        }
+
+        .bless-zone p {
+            margin-bottom: 12px;
+        }
+
+        .final-message {
+            margin-top: 30px;
+            padding-top: 18px;
+            font-size: 1.2rem;
+            font-weight: 520;
+            text-align: left;
+            border-top: 3px dotted #f3bc9e;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            color: #7d4539;
+        }
+
+        .hot-pot {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #c25544, #ab3c30);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 5px;
+            display: inline-block;
+        }
+
+        .small-footer {
+            margin-top: 28px;
+            color: #b16c5a;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: flex-end;
+            border-top: 1px dashed #eab397;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 24px 18px;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .year-big {
+                font-size: 2rem;
+            }
+            .spirit-text {
+                font-size: 1.9rem;
+                letter-spacing: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <!-- 纯正马年贺图 · 2026马年吉祥 龙马精神 -->
+        <div class="horse-greeting">
+            <div class="year-big">
+                🐎 2026 马年吉祥
+            </div>
+            <div class="spirit-text">
+                龙马精神
+            </div>
+            <div class="horse-deco">
+                <span>🏮</span> 蹄声得得 · 春风送暖 <span>🐴</span>
+            </div>
+        </div>
+
+        <!-- 主标题：年夜饭桌上的健康管理师 -->
+        <h1>🧨年夜饭桌上的健康管理师<br>这3道“年味不胖”技巧请查收</h1>
+
+        <!-- 开篇问候 -->
+        <div class="greeting-box">
+            📨 亲爱的朋友们，除夕安康。
+        </div>
+
+        <p style="font-size:1.06rem; margin-bottom: 6px; color: #42332e;">
+            此刻你家厨房应该正飘着红烧肉的酱香，客厅茶几上堆着半嗑完的开心果壳。一年中最理直气壮的放纵时刻到了——别担心，今晚我们不谈指标，只聊如何在热气腾腾的年味里，安顿好我们的胃与心。
+        </p>
+
+        <!-- 🍲 三个小魔法 -->
+        <h3>🍲 给年夜饭桌的三个小魔法</h3>
+        <div class="magic-panel">
+            <p class="magic-item">❶ <strong>先喝半碗汤，再动筷子。</strong>热汤滑进胃里的那几分钟，饱足感会悄悄追上来，面对松鼠鳜鱼和八宝饭时，你能更从容地只挑最酥脆的那一筷。</p>
+            <p class="magic-item">❷ <strong>坚果好吃，但掌心就是量尺。</strong>抓一把开心果或原味瓜子，浅浅铺满手掌心凹窝——那是身体刚好想要的香，不是过量。</p>
+            <p class="magic-item">❸ <strong>酒过三巡，记得给自己倒一杯温开水。</strong>不是扫兴，是替明早的嗓子谢谢今晚克制的你。</p>
+        </div>
+
+        <!-- 🛋️ 守岁时慢通道 -->
+        <h3>🛋️ 守岁时，给身体留一条“慢通道”</h3>
+        <div class="soft-block">
+            通宵搓麻追剧是过年专属仪式感，不必如临大敌。只是每两集电视剧或两圈牌之间，站起来走两步：去阳台看看烟花，给父母杯里续上热茶。这五分钟的缝隙，是给僵硬的腰背、酸涩的眼睛、以及连续工作的心脏，递去一封简短的情书。
+        </div>
+
+        <!-- 🛏️ 明早请自然醒 -->
+        <h3>🛏️ 明早请允许自己睡到自然醒</h3>
+        <div class="soft-block" style="margin-bottom:16px;">
+            不用急着七点起床晨练，春节的懒觉是给全年紧绷的神经颁发的一枚勋章。如果不得不早起拜年，今晚睡前把手机留在客厅——少刷半小时短视频，就能换明早清醒的眉眼。
+        </div>
+
+        <!-- 🎋 饺子里的祝福（完整保留） -->
+        <div class="bless-zone">
+            <h3 style="border-left-color: #d67250; margin-top: 0; padding-left: 12px; font-size:1.35rem;">🎋 最后，是健康管理师藏在饺子里的祝福</h3>
+            <p style="font-size:1.12rem; font-weight: 460; color: #754a3d;">我不祝你“完全自律”，因为偶尔破例才是生活。</p>
+            <p style="font-size:1.26rem; font-weight: 570; color: #974337; margin: 8px 0 6px;">我祝你：</p>
+            <p style="margin-left: 8px; line-height: 2.1; font-size:1.08rem;">
+                吃撑了不焦虑，晚睡了不苛责；<br>
+                酒盅端起时痛快，筷子放下时坦然；<br>
+                在这个团圆不必计算热量的节日里——<br>
+                <span style="font-size:1.5rem; font-weight: 750; color: #b14134; text-shadow: 0 2px 6px #f9dacc;">心有松弛，身自轻盈。</span>
+            </p>
+        </div>
+
+        <!-- 丙午马年 · 蹄声得得  滚烫收尾（最下方emoji已全部删除） -->
+        <div class="final-message">
+            <span style="font-size:1.5rem; font-weight: 680; color: #9f443b;">丙午马年，蹄声得得。</span>
+            <!-- 马、饺子、灯笼emoji已移除 -->
+        </div>
+        <p style="font-size: 1.2rem; margin-top: 10px; padding-left: 4px; color: #784b3d; font-weight: 500;">
+            愿你和家人的三餐四季，都如今晚这桌年夜饭：<br>
+            <strong class="hot-pot">滚烫，丰富，且恰到好处。</strong> 
+            <!-- 尾部🐴🥟已移除 -->
+        </p>
+
+        <!-- 健康管理师专属落款，无即梦字样 -->
+        <div class="small-footer">
+            <span>🐚 健康管理师 · 除夕夜话</span>
+            <span style="letter-spacing: 2px;">丙午春风 · 家宴常暖</span>
+        </div>
+    </div>
+    <!-- 页面底韵 -->
+    <div style="height: 10px;"></div>
+</body>
+</html>
